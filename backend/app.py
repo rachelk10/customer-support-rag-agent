@@ -6,6 +6,7 @@ from typing import Optional
 sys.path.insert(0, str(Path(__file__).parent))
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from models import AgentState, TriageRequest, ApprovalRequest, WorkerOutput, OutputType, RetrievedDocument
@@ -20,6 +21,14 @@ from utils.logger import get_logger
 logger = get_logger(__name__)
 
 app = FastAPI(title="Contact Agent API", version="1.0.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 MAX_RETRIES = 3
 

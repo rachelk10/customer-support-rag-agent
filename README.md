@@ -101,6 +101,16 @@ cd backend
 uvicorn app:app --reload
 ```
 
+### Frontend app
+
+```powershell
+cd frontend/chat-halo-glow
+npm install
+npm run dev -- --host 0.0.0.0
+```
+
+The frontend chat widget connects to the backend at `http://localhost:8000/contact` by default.
+
 ### CLI workflow
 
 ```powershell
