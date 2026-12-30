@@ -5,10 +5,12 @@ from typing import Optional
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
+import pending_store
+from auth import require_staff
 from models import AgentState, TriageRequest, ApprovalRequest, WorkerOutput, OutputType, RetrievedDocument
 from nodes.router import RouterNode
 from nodes.worker import WorkerNode
@@ -122,13 +124,13 @@ def health():
     return {"status": "ok"}
 
 
-@app.post("/rag/index", response_model=RAGIndexResponse)
+@app.post("/rag/index", response_model=RAGIndexResponse, dependencies=[Depends(require_staff)])
 def build_rag_index():
     chunks = rag_service.build_index(force=True)
     return RAGIndexResponse(indexed_chunks=len(chunks))
 
 
-@app.post("/rag/query", response_model=list[RetrievedDocument])
+@app.post("/rag/query", response_model=list[RetrievedDocument], dependencies=[Depends(require_staff)])
 def query_rag(payload: RAGQueryRequest):
     return rag_service.query(payload.question, top_k=payload.top_k)
 
@@ -150,7 +152,7 @@ def contact(payload: ContactRequest):
     )
 
     if needs_human:
-        pending_states[request_id] = state
+        pending_store.save(request_id, state)
         logger.info(f"[{request_id}] waiting for human approval")
         return response
 
@@ -161,9 +163,9 @@ def contact(payload: ContactRequest):
     return response
 
 
-@app.post("/contact/{request_id}/approve", response_model=ContactResponse)
+@app.post("/contact/{request_id}/approve", response_model=ContactResponse, dependencies=[Depends(require_staff)])
 def approve(request_id: str, payload: ApprovalPayload):
-    state = pending_states.pop(request_id, None)
+    state = pending_store.pop(request_id)
     if not state:
         raise HTTPException(
             status_code=404,
