@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פניות ממתינות</title>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<style>
+  body { font: 16px/1.5 Arial, sans-serif; max-width: 720px; margin: 32px auto; padding: 0 16px; color: #1f2933; background: #f6f7f9; }
+  h1 { font-size: 24px; }
+  article { background: #fff; border: 1px solid #d5dae1; border-radius: 8px; padding: 16px; margin: 16px 0; }
+  .meta { color: #5b6673; font-size: 14px; }
+  .message { font-size: 17px; white-space: pre-wrap; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 90px; font: inherit; padding: 8px; }
+  button { font: inherit; padding: 8px 16px; margin-top: 8px; border-radius: 6px; border: 1px solid #1d5fa8; background: #1d5fa8; color: #fff; cursor: pointer; }
+  button.secondary { background: #fff; color: #1d5fa8; }
+  button:disabled { opacity: .5; }
+</style>
+</head>
+<body>
+<h1>פניות ממתינות לנציג</h1>
+<p id="status" role="status">יש להתחבר עם חשבון Google מורשה.</p>
+<div id="g_id_onload" data-client_id="__GOOGLE_CLIENT_ID__" data-callback="onLogin" data-auto_prompt="false"></div>
+<div class="g_id_signin" data-locale="he"></div>
+<button id="refresh" class="secondary" hidden>רענון</button>
+<main id="list"></main>
+<script>
+let token = null;
+const statusEl = document.getElementById("status");
+const listEl = document.getElementById("list");
+const refreshEl = document.getElementById("refresh");
+
+function onLogin(response) {
+  token = response.credential;
+  document.querySelector(".g_id_signin").hidden = true;
+  refreshEl.hidden = false;
+  load();
+}
+
+async function api(path, options = {}) {
+  const res = await fetch(path, {
+    ...options,
+    headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json" },
+  });
+  if (res.status === 401 || res.status === 403) {
+    document.querySelector(".g_id_signin").hidden = false;
+    refreshEl.hidden = true;
+    listEl.replaceChildren();
+    throw new Error(res.status === 403 ? "החשבון הזה אינו מורשה כנציג." : "ההתחברות פגה. יש להתחבר שוב.");
+  }
+  if (!res.ok) throw new Error("הפעולה נכשלה (" + res.status + "). יש לרענן ולנסות שוב.");
+  return res.json();
+}
+
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function card(item) {
+  const box = el("article");
+  const when = item.created_at ? new Date(item.created_at).toLocaleString("he-IL") : "";
+  box.append(el("div", [item.category, when].filter(Boolean).join(" · "), "meta"));
+  box.append(el("p", item.message, "message"));
+  const reply = el("textarea");
+  reply.value = item.suggested_reply || "";
+  reply.setAttribute("aria-label", "תשובה ללקוח");
+  const approve = el("button", "אישור");
+  const reject = el("button", "דחייה", "secondary");
+  reject.style.marginInlineStart = "8px";
+  const send = async (approved) => {
+    approve.disabled = reject.disabled = true;
+    try {
+      await api("/contact/" + encodeURIComponent(item.request_id) + "/approve", {
+        method: "POST",
+        body: JSON.stringify({ approved, edited_reply: approved ? reply.value.trim() || null : null }),
+      });
+      await load();
+    } catch (e) {
+      statusEl.textContent = e.message;
+      approve.disabled = reject.disabled = false;
+    }
+  };
+  approve.onclick = () => send(true);
+  reject.onclick = () => send(false);
+  box.append(reply, approve, reject);
+  return box;
+}
+
+async function load() {
+  try {
+    const items = await api("/pending");
+    statusEl.textContent = items.length ? "ממתינות: " + items.length : "אין פניות ממתינות.";
+    listEl.replaceChildren(...items.map(card));
+  } catch (e) { statusEl.textContent = e.message; }
+}
+refreshEl.onclick = load;
+</script>
+</body>
+</html>

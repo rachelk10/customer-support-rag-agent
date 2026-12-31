@@ -1,3 +1,4 @@
+import os
 import uuid
 import sys
 from pathlib import Path
@@ -7,10 +8,12 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from fastapi.responses import HTMLResponse
+from pydantic import BaseModel, Field
 
 import pending_store
 from auth import require_staff
+from rate_limit import limit_messages
 from models import AgentState, TriageRequest, ApprovalRequest, WorkerOutput, OutputType, RetrievedDocument
 from nodes.router import RouterNode
 from nodes.worker import WorkerNode
@@ -34,8 +37,6 @@ app.add_middleware(
 
 MAX_RETRIES = 3
 
-# In-memory store for requests awaiting human approval
-pending_states: dict[str, AgentState] = {}
 
 
 # ---------------------------------------------------------------
@@ -43,7 +44,7 @@ pending_states: dict[str, AgentState] = {}
 # ---------------------------------------------------------------
 
 class ContactRequest(BaseModel):
-    message: str
+    message: str = Field(min_length=1, max_length=1000)
 
 
 class ContactResponse(BaseModel):
@@ -135,7 +136,18 @@ def query_rag(payload: RAGQueryRequest):
     return rag_service.query(payload.question, top_k=payload.top_k)
 
 
-@app.post("/contact", response_model=ContactResponse)
+@app.get("/staff", response_class=HTMLResponse)
+def staff_page():
+    html = (Path(__file__).parent / "staff.html").read_text(encoding="utf8")
+    return html.replace("__GOOGLE_CLIENT_ID__", os.environ["GOOGLE_CLIENT_ID"])
+
+
+@app.get("/pending", dependencies=[Depends(require_staff)])
+def pending():
+    return pending_store.list_pending()
+
+
+@app.post("/contact", response_model=ContactResponse, dependencies=[Depends(limit_messages)])
 def contact(payload: ContactRequest):
     request_id = str(uuid.uuid4())
     logger.info(f"[{request_id}] incoming: {payload.message[:80]}")
