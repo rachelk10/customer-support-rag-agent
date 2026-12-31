@@ -1,0 +1,97 @@
+name: CI/CD
+
+on:
+  push:
+  # Not pull_request_target: that would run fork code with this repo's permissions.
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12" # Same as the Dockerfile
+
+      - name: Install dependencies
+        run: python -m pip install -r backend/requirements.txt
+
+      # Dummy environment values are set in backend/conftest.py.
+      - name: Run tests
+        working-directory: backend
+        run: python -m pytest
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Only this job can request a Google Cloud identity.
+    permissions:
+      contents: read
+      id-token: write
+    # One deploy at a time, never cancelled halfway.
+    concurrency:
+      group: deploy-support-bot
+      cancel-in-progress: false
+    env:
+      PROJECT_ID: support-bot-1234
+      REGION: me-west1
+      SERVICE: support-bot
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: google-github-actions/auth@v3
+        with:
+          project_id: ${{ env.PROJECT_ID }}
+          workload_identity_provider: projects/1022416401946/locations/global/workloadIdentityPools/github/providers/support-bot-repo
+          service_account: github-deployer@support-bot-1234.iam.gserviceaccount.com
+
+      - uses: google-github-actions/setup-gcloud@v3
+
+      # Env vars, the secret and public access are not mentioned here on purpose:
+      # the new revision inherits them from the running service.
+      # The in-memory rate limiter is correct only with one instance.
+      - name: Deploy to Cloud Run
+        run: |
+          gcloud run deploy "$SERVICE" \
+            --source . \
+            --project "$PROJECT_ID" \
+            --region "$REGION" \
+            --service-account "support-bot-sa@${PROJECT_ID}.iam.gserviceaccount.com" \
+            --port 8000 \
+            --max-instances 1 \
+            --quiet
+
+      - name: Check the live service
+        run: |
+          url=$(gcloud run services describe "$SERVICE" \
+            --project "$PROJECT_ID" --region "$REGION" --format 'value(status.url)')
+
+          check() {
+            local path=$1 expected=$2 status
+            for attempt in 1 2 3 4 5; do
+              status=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$url$path" || true)
+              if [ "$status" = "$expected" ]; then
+                echo "$path returned $status"
+                return 0
+              fi
+              echo "Attempt $attempt: $path returned $status, expected $expected"
+              sleep 5
+            done
+            echo "::error::$path returned $status, expected $expected"
+            return 1
+          }
+
+          check /health 200
+          check /pending 401

@@ -12,3 +12,6 @@ node_modules
 .idea
 backend/.env
 .env
+
+# Temporary credentials written by google-github-actions/auth
+gha-creds-*.json
