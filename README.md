@@ -113,7 +113,7 @@ pip install -r backend/requirements.txt
 
 ```text
 OPENAI_API_KEY=your_openai_key
-OPENAI_MODEL=gpt-4o-mini
+OPENAI_MODEL=gpt-6-luna
 OPENAI_EMBEDDINGS_MODEL=text-embedding-3-large
 
 GOOGLE_CLOUD_PROJECT=your_project_id
