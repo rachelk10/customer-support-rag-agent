@@ -60,3 +60,9 @@ def test_long_message_is_rejected():
 def test_staff_page_has_client_id():
     page = client.get("/staff").text
     assert "client-id" in page and "__GOOGLE_CLIENT_ID__" not in page
+
+
+def test_chat_page_is_public():
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "סוכן AI לשירות לקוחות" in response.text

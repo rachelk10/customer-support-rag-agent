@@ -136,6 +136,11 @@ def query_rag(payload: RAGQueryRequest):
     return rag_service.query(payload.question, top_k=payload.top_k)
 
 
+@app.get("/", response_class=HTMLResponse)
+def chat_page():
+    return (Path(__file__).parent / "index.html").read_text(encoding="utf8")
+
+
 @app.get("/staff", response_class=HTMLResponse)
 def staff_page():
     html = (Path(__file__).parent / "staff.html").read_text(encoding="utf8")
