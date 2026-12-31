@@ -176,7 +176,19 @@ cd backend
 python -m pytest
 ```
 
-The 12 tests cover staff authentication (`401` and `403` cases), access to the review queue, rate limits, message length, and the two web pages. Google sign-in, Firestore, and the agent itself are replaced with test doubles, so the tests do not check answer quality or a real Firestore connection. `OPENAI_API_KEY` must be set, but any value works.
+The 12 tests cover staff authentication (`401` and `403` cases), access to the review queue, rate limits, message length, and the two web pages. Google sign-in, Firestore, and the agent itself are replaced with test doubles, so the tests do not check answer quality or a real Firestore connection. `backend/conftest.py` sets dummy environment values, so no real keys are needed and no paid calls are made.
+
+---
+
+## CI/CD
+
+`.github/workflows/ci-cd.yml` runs the tests on every push and pull request. A push to `main` also deploys to Cloud Run, but only if the tests pass.
+
+- **No stored keys**: GitHub signs in to Google Cloud with Workload Identity Federation. Google Cloud accepts only push events from the `main` branch of this repository.
+- **Separate deployer account**: it can deploy the service, but it cannot change who is allowed to access it.
+- **Pull requests**: they run only the tests and get no cloud credentials, including pull requests from forks.
+- **Settings**: the workflow sets the service account, port, and `max-instances=1`. Environment variables, the secret, and public access are kept from the running service.
+- **Check after deploy**: `/health` must return `200`, and `/pending` without a token must return `401`. If not, the job fails, but the new revision is already live and must be rolled back manually.
 
 ---
 
