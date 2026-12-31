@@ -233,7 +233,7 @@ def run(args: argparse.Namespace) -> None:
     save(run_dir, result)
     write_human_sample(run_dir / "human_review.csv", result["records"], result["meta"]["human_sample_seed"])
     (run_dir / "report.md").write_text(render_report(result), encoding="utf-8")
-    cost = result["summary"]["agent_cost_usd"] + result["summary"]["judge_cost_usd"]
+    cost = sum(result["summary"][key] for key in ("agent_cost_usd", "retrieval_eval_cost_usd", "judge_cost_usd"))
     print(f"Actual cost from token usage: ${cost:.4f}\nSaved to {run_dir}")
 
 

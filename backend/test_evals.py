@@ -88,6 +88,11 @@ def test_cost():
     assert 0 < low < high
 
 
+def test_retrieval_measurement_cost_is_reported():
+    call = {"model": "text-embedding-3-large", "input_tokens": 1_000_000, "output_tokens": 0}
+    assert metrics.summarize([record(retrieval_calls=[call])])["retrieval_eval_cost_usd"] == pytest.approx(0.13)
+
+
 def test_judge_agreement():
     records = [record(id="1"), record(id="2", claims=["x"])]
     human = {"1": {"correct": True, "faithful": True}, "2": {"correct": True, "faithful": True}}

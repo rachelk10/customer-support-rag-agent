@@ -38,6 +38,7 @@ def render_report(result: dict) -> str:
          f"{latency['mean']}s / {latency['median']}s / {latency['max']}s" if latency else "n/a"),
         ("Agent tokens in / out", f"{summary['agent_tokens']['input']:,} / {summary['agent_tokens']['output']:,}"),
         ("Agent cost", f"${summary['agent_cost_usd']:.4f}"),
+        ("Retrieval measurement cost", f"${summary['retrieval_eval_cost_usd']:.6f}"),
         ("Judge cost", f"${summary['judge_cost_usd']:.4f}"),
     ]
     lines = [

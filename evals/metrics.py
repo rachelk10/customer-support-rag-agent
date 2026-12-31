@@ -99,6 +99,7 @@ def summarize(records: list[dict]) -> dict:
 
     latencies = [r["latency_s"] for r in ok]
     agent_calls = [c for r in records for c in r.get("calls", [])]
+    retrieval_calls = [c for r in records for c in r.get("retrieval_calls", [])]
     judge_calls = [c for r in records for c in r.get("judge_calls", [])]
 
     return {
@@ -128,6 +129,7 @@ def summarize(records: list[dict]) -> dict:
             "output": sum(c["output_tokens"] for c in agent_calls),
         },
         "agent_cost_usd": round(calls_cost(agent_calls), 5),
+        "retrieval_eval_cost_usd": round(calls_cost(retrieval_calls), 6),
         "judge_cost_usd": round(calls_cost(judge_calls), 5),
     }
 
