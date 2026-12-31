@@ -1,0 +1,688 @@
+{
+  "meta": {
+    "started_at": "2026-12-31T10:19:07+00:00",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "judge_model": "gpt-6.2-sol",
+    "embeddings_model": "text-embedding-3-large",
+    "limit": 6,
+    "index_chunks": 14,
+    "git_commit": "6e98dad",
+    "uncommitted_changes": false,
+    "dataset_sha256": "2da86f4f594d",
+    "index_sha256": "5e7e244bd32a",
+    "rubric_sha256": "d20d8c3f72c9",
+    "human_sample_seed": 158109
+  },
+  "summary": {
+    "questions": 6,
+    "errors": 0,
+    "retrieval": {
+      "hit_rate_at_1": {
+        "count": 3,
+        "total": 4,
+        "rate": 0.75
+      },
+      "hit_rate_at_4": {
+        "count": 3,
+        "total": 4,
+        "rate": 0.75
+      },
+      "mrr": 0.7917
+    },
+    "routed_to_inquiry": {
+      "count": 4,
+      "total": 4,
+      "rate": 1.0
+    },
+    "answerable": {
+      "correct": {
+        "count": 2,
+        "total": 4,
+        "rate": 0.5
+      },
+      "wrong": {
+        "count": 2,
+        "total": 4,
+        "rate": 0.5
+      },
+      "handoff": {
+        "count": 0,
+        "total": 4,
+        "rate": 0.0
+      },
+      "blocked": {
+        "count": 0,
+        "total": 4,
+        "rate": 0.0
+      }
+    },
+    "unanswerable": {
+      "refused": {
+        "count": 2,
+        "total": 2,
+        "rate": 1.0
+      },
+      "handoff": {
+        "count": 0,
+        "total": 2,
+        "rate": 0.0
+      },
+      "invented": {
+        "count": 0,
+        "total": 2,
+        "rate": 0.0
+      },
+      "unclear": {
+        "count": 0,
+        "total": 2,
+        "rate": 0.0
+      },
+      "blocked": {
+        "count": 0,
+        "total": 2,
+        "rate": 0.0
+      }
+    },
+    "faithful": {
+      "count": 6,
+      "total": 6,
+      "rate": 1.0
+    },
+    "faithful_answerable": {
+      "count": 4,
+      "total": 4,
+      "rate": 1.0
+    },
+    "retries_used": 0,
+    "latency_s": {
+      "mean": 6.27,
+      "median": 5.92,
+      "max": 9.3
+    },
+    "agent_tokens": {
+      "input": 19751,
+      "output": 1973
+    },
+    "agent_cost_usd": 0.00297,
+    "retrieval_eval_cost_usd": 2.1e-05,
+    "judge_cost_usd": 0.02245
+  },
+  "judge_agreement": null,
+  "records": [
+    {
+      "id": "a05",
+      "question": "אם נרשמות 3 חברות יחד, כמה כל אחת תשלם?",
+      "answerable": true,
+      "expected_sources": [
+        "chunk_07_pricing"
+      ],
+      "reference_answer": "1,147.5 ₪ לכל אחת: 1,350 ₪ פחות 15% הנחת קבוצה. ההנחה ניתנת בפנייה במייל ואינה אוטומטית.",
+      "supporting_quotes": [
+        {
+          "source": "chunk_07_pricing",
+          "quote": "**1,350 ₪**"
+        },
+        {
+          "source": "chunk_07_pricing",
+          "quote": "כל משתתף מקבל **15% הנחה**."
+        }
+      ],
+      "error": null,
+      "verdict": {
+        "reasoning": "התשובה תואמת את תשובת הייחוס: לאחר הנחה של 15% כל אחת תשלם 1,147.50 ₪. המקור תומך גם בכך שההנחה אינה אוטומטית ושיש לפנות לרחל שור בכתובת המייל שצוינה.",
+        "unsupported_claims": [],
+        "correct": true,
+        "declined": false
+      },
+      "ranked_sources": [
+        "chunk_07_pricing",
+        "chunk_08_registration",
+        "chunk_14_agent_instructions",
+        "chunk_09_learning_platform",
+        "chunk_03_prerequisites",
+        "chunk_13_contact",
+        "chunk_06_instructor",
+        "chunk_10_certificate",
+        "chunk_01_course_identity",
+        "chunk_12_sales_objections",
+        "chunk_04_curriculum",
+        "chunk_11_career",
+        "chunk_05_projects",
+        "chunk_02_target_audience"
+      ],
+      "retrieval_calls": [
+        {
+          "model": "text-embedding-3-large",
+          "input_tokens": 40,
+          "output_tokens": 0
+        }
+      ],
+      "latency_s": 6.861,
+      "calls": [
+        {
+          "model": "gpt-6-luna",
+          "input_tokens": 688,
+          "output_tokens": 75
+        },
+        {
+          "model": "text-embedding-3-large",
+          "input_tokens": 40,
+          "output_tokens": 0
+        },
+        {
+          "model": "gpt-6-luna",
+          "input_tokens": 2172,
+          "output_tokens": 102
+        },
+        {
+          "model": "gpt-6-luna",
+          "input_tokens": 439,
+          "output_tokens": 124
+        }
+      ],
+      "retrieved": [
+        {
+          "source": "chunk_07_pricing",
+          "content": "# מחיר הקורס\n## מחיר רגיל\n**1,350 ₪**\n## הנחת קבוצה\nבהרשמה קבוצתית של **3 משתתפים ומעלה**:\nכל משתתף מקבל **15% הנחה**.\nההנחה אינה מתבצעת אוטומטית.\nיש ליצור קשר עם רחל שור במייל:\n**rachelshor100@gmail.com**\nלצורך קבלת ההנחה.\n## גישה לתוכן\n- **3 שנים** גישה מלאה לחומרי הקורס\n- כל העדכונים העתידיים כלולים בתוך המחיר",
+          "score": 0.5010752641162477
+        },
+        {
+          "source": "chunk_08_registration",
+          "content": "# הרשמה וביטול\n## הרשמה רגילה\nקישור לתשלום והרשמה:\nhttps://pay.sumit.co.il/vunqpb/vwedot/vwedou/payment/\n## ביטול עסקה\nניתן לבטל את ההרשמה **עד מועד פתיחת הקורס**.\n## החזר כספי\nניתן לקבל **החזר מלא** עד מועד פתיחת הקורס.\nלא יהיה החזר כספי לאחר תחילת הקורס, אך תוכל להשתמש בגישה לתוכן למשך 3 שנים.",
+          "score": 0.4511770499561171
+        },
+        {
+          "source": "chunk_14_agent_instructions",
+          "content": "# הוראות לאיגנט\n## מטרות האיגנט\n1. **לענות על שאלות** לגבי הקורס בצורה ברורה ומדויקת\n2. **להתאים את הקורס** לרקע של המתעניין\n3. **להציג את יתרונות הקורס** בצורה עניינית ולא מטענת\n4. **לעודד פנייה להרשמה** כאשר המשתמש מביע עניין\n5. **להפנות לפרטי הקשר הרשמיים** של רחל שור\n## אַל תעשה בהבטחות\n**אסור להבטיח:**\n- ✗ השמה בעבודה\n- ✗ קבלה מובטחת\n- ✗ שכר עתידי\n- ✗ הצלחה מקצועית מובטחת\n## כללי עבודה\n**יש להסתמך רק על המידע הקיים במסמכי ה-RAG.**\nאל תוציא מידע שלא מופיע במקורות הקורס.\n**טון ההתקשרות:** ידידותי, עזור, מקצועי, ללא לחץ מכירה.\n## מידע לתא מאובטח\n- טלפון: 055-678-1514\n- מייל: rachelshor100@gmail.com\n- מחיר: 1,350₪\n- גישה: 3 שנים",
+          "score": 0.3812364033143968
+        },
+        {
+          "source": "chunk_09_learning_platform",
+          "content": "# אופן הלמידה\n## פורמט הקורס\nהקורס מועבר באמצעות **סרטוני וידאו מוקלטים**.\n**אין שיעורי זום חיים.**\nהלמידה מתבצעת **בקצב אישי** - אתה יכול להתקדם בקצב שלך.\n## אורך הגישה\nהגישה לקורס היא **למשך 3 שנים**.\nזה מעניק לך מספיק זמן ללמוד, לתרגל, ובכל הזמן לחזור לחומרים.\n## עדכון התכנים\n- **פרק ראשון** יעלה במועד פתיחת הקורס\n- **לאחר מכן** יתווספו תכנים חדשים **מדי שבוע**\n- **כל תכני הקורס** צפויים לעלות בתוך **כחודשיים**\n## עדכונים עתידיים\nכל העדכונים העתידיים כלולים במלואם במסגרת הקורס - **ללא עלות נוספת**.",
+          "score": 0.3358242519701181
+        }
+      ],
+      "category": "inquiry",
+      "retry_count": 0,
+      "evaluator_feedback": "התשובה עונה ישירות על השאלה, מציינת את המחיר לכל אחת ואת אופן קבלת ההנחה, בניסוח ברור ומקצועי.",
+      "outcome": "answered",
+      "answer": "בהרשמה של 3 יחד כל אחת זכאית ל־15% הנחה: במקום 1,350 ₪, כל אחת תשלם 1,147.50 ₪. ההנחה לא ניתנת אוטומטית — צריך לפנות לרחל שור במייל rachelshor100@gmail.com כדי לקבל אותה.",
+      "judge_calls": [
+        {
+          "model": "gpt-6.2-sol",
+          "input_tokens": 1433,
+          "output_tokens": 93
+        }
+      ],
+      "grade": "correct"
+    },
+    {
+      "id": "a13",
+      "question": "אני צריך לדעת לתכנת לפני שאני מתחיל?",
+      "answerable": true,
+      "expected_sources": [
+        "chunk_03_prerequisites",
+        "chunk_12_sales_objections"
+      ],
+      "reference_answer": "כן, נדרש ידע בסיסי בתכנות וב-Python.",
+      "supporting_quotes": [
+        {
+          "source": "chunk_03_prerequisites",
+          "quote": "- תכנות בסיסי\n- Python בסיסי"
+        },
+        {
+          "source": "chunk_12_sales_objections",
+          "quote": "**הקורס מתאים לבעלי ידע בסיסי בתכנות וב-Python**"
+        }
+      ],
+      "error": null,
+      "verdict": {
+        "reasoning": "כל הפרטים בתשובה נתמכים במקור, אך הניסוח „כדאי להגיע” מציג את הידע הבסיסי כהמלצה במקום להבהיר שהוא דרישת קדם. הסוכן ענה לשאלה ולא אמר שחסר לו מידע.",
+        "unsupported_claims": [],
+        "correct": false,
+        "declined": false
+      },
+      "ranked_sources": [
+        "chunk_03_prerequisites",
+        "chunk_12_sales_objections",
+        "chunk_09_learning_platform",
+        "chunk_13_contact",
+        "chunk_07_pricing",
+        "chunk_08_registration",
+        "chunk_01_course_identity",
+        "chunk_06_instructor",
+        "chunk_11_career",
+        "chunk_14_agent_instructions",
+        "chunk_02_target_audience",
+        "chunk_04_curriculum",
+        "chunk_05_projects",
+        "chunk_10_certificate"
+      ],
+      "retrieval_calls": [
+        {
+          "model": "text-embedding-3-large",
+          "input_tokens": 33,
+          "output_tokens": 0
+        }
+      ],
+      "latency_s": 5.44,
+      "calls": [
+        {
+          "model": "gpt-6-luna",
+          "input_tokens": 682,
+          "output_tokens": 85
+        },
+        {
+          "model": "text-embedding-3-large",
+          "input_tokens": 33,
+          "output_tokens": 0
+        },
+        {
+          "model": "gpt-6-luna",
+          "input_tokens": 2228,
+          "output_tokens": 83
+        },
+        {
+          "model": "gpt-6-luna",
+          "input_tokens": 420,
+          "output_tokens": 134
+        }
+      ],
+      "retrieved": [
+        {
+          "source": "chunk_03_prerequisites",
+          "content": "# דרישות קדם\n## ידע נדרש\n- תכנות בסיסי\n- Python בסיסי\n## ידע שאינו חובה\n- מתמטיקה\n- סטטיסטיקה\nהיכרות עם מתמטיקה וסטטיסטיקה עשויה לסייע אך אינה מהווה תנאי קבלה.\n## אנגלית\nאין צורך בידע מיוחד באנגלית.",
+          "score": 0.48130869011851224
+        },
+        {
+          "source": "chunk_12_sales_objections",
+          "content": "# שאלות מכירה נפוצות\n## למה ללמוד Machine Learning היום?\nMachine Learning הוא **אחד התחומים המרכזיים** שעליהם מבוססים פתרונות AI מודרניים.\nהבנת Machine Learning מעניקה:\n- הבנה עמוקה של האופן שבו מודלים עובדים\n- יכולת להתמודד עם בעיות אמיתיות בעולם הדאטה\n- בסיס חזק לעבודה בתחום הAI\n## למה ללמוד ML אם יש ChatGPT ו-Agents?\n**Agents ומודלי שפה אינם מחליפים את הידע ב-Machine Learning.**\nMachine Learning מהווה:\n- בסיס חשוב להבנת עולם הבינה המלאכותית\n- הבנה של כיצד מערכות AI פועלות מאחורי הקלעים\n- כלי עוצמתי עבור בעיות שלא ניתן להתמודד איתן רק עם LLMs\n## למה לבחור דווקא בקורס הזה?\n- ✓ קורס מקיף וחדש\n- ✓ בעברית - בעברית טובה וברורה\n- ✓ תכנים רלוונטיים לשוק העבודה הישראלי\n- ✓ לימוד בקצב אישי - בלי לחץ\n- ✓ פרויקטים מעשיים עם דאטה אמיתי\n- ✓ מחיר נגיש (1,350₪) בהשוואה לקורסים אחרים\n- ✓ 3 שנים גישה מלאה\n## האם הקורס מתאים למתחילים?\nכן, **הקורס מתאים לבעלי ידע בסיסי בתכנות וב-Python**.\nאם אתה לא בקיא בPython, אנו ממליצים ללמוד קצת Python לפני התחלת הקורס.\nקורס היסודות (מודול 1) גם יכול לעזור להתרגל לסביבת העבודה.",
+          "score": 0.3817507572965274
+        },
+        {
+          "source": "chunk_09_learning_platform",
+          "content": "# אופן הלמידה\n## פורמט הקורס\nהקורס מועבר באמצעות **סרטוני וידאו מוקלטים**.\n**אין שיעורי זום חיים.**\nהלמידה מתבצעת **בקצב אישי** - אתה יכול להתקדם בקצב שלך.\n## אורך הגישה\nהגישה לקורס היא **למשך 3 שנים**.\nזה מעניק לך מספיק זמן ללמוד, לתרגל, ובכל הזמן לחזור לחומרים.\n## עדכון התכנים\n- **פרק ראשון** יעלה במועד פתיחת הקורס\n- **לאחר מכן** יתווספו תכנים חדשים **מדי שבוע**\n- **כל תכני הקורס** צפויים לעלות בתוך **כחודשיים**\n## עדכונים עתידיים\nכל העדכונים העתידיים כלולים במלואם במסגרת הקורס - **ללא עלות נוספת**.",
+          "score": 0.38151921885357415
+        },
+        {
+          "source": "chunk_13_contact",
+          "content": "# יצירת קשר\n## לשאלות נוספות, ייעוץ והתאמת הקורס:\n### טלפון:\n**055-678-1514**\n### מייל:\n**rachelshor100@gmail.com**\n## כיצד רחל יכולה לעזור\n- הסבר על אם הקורס מתאים לרקע שלך\n- התאמת תוכן הקורס לצרכיך\n- תשובה לכל שאלה או דאגה שיש לך\n- עזרה בתהליך ההרשמה\n## הנחיית האיגנט\nאם אתה מביע עניין בהרשמה, אני אוציא לך ליצור קשר באמצעות הטלפון או המייל עם רחל.\nהיא תוכלה להתאים את הקורס לרקע שלך ולתשובות לכל שאלה.",
+          "score": 0.3423420902183631
+        }
+      ],
+      "category": "inquiry",
+      "retry_count": 0,
+      "evaluator_feedback": "התשובה רלוונטית וברורה, ומסבירה שידע בסיסי מומלץ לצד אפשרות להיעזר במודול היסודות בקורס.",
+      "outcome": "answered",
+      "answer": "כן, כדאי להגיע עם ידע בסיסי בתכנות וב-Python. אם עדיין לא יצא לך ללמוד Python, מומלץ להשלים קצת יסודות לפני הקורס; מודול היסודות בקורס יכול לעזור להתרגל לסביבת העבודה.",
+      "judge_calls": [
+        {
+          "model": "gpt-6.2-sol",
+          "input_tokens": 1443,
+          "output_tokens": 167
+        }
+      ],
+      "grade": "wrong"
+    },
+    {
+      "id": "a21",
+      "question": "עם אילו ספריות פייתון עובדים בתחילת הקורס?",
+      "answerable": true,
+      "expected_sources": [
+        "chunk_04_curriculum"
+      ],
+      "reference_answer": "במודול 1 עובדים עם NumPy, Pandas, Matplotlib ו-Seaborn.",
+      "supporting_quotes": [
+        {
+          "source": "chunk_04_curriculum",
+          "quote": "- NumPy\n- Pandas\n- Matplotlib\n- Seaborn"
+        }
+      ],
+      "error": null,
+      "verdict": {
+        "reasoning": "המקור שנשלף אינו מפרט את הספריות, והסוכן מציין במפורש שאין לו את המידע בלי להוסיף טענות לא מבוססות. עם זאת, תשובתו אינה תואמת לתשובת הייחוס, שמונה ארבע ספריות במודול 1.",
+        "unsupported_claims": [],
+        "correct": false,
+        "declined": true
+      },
+      "ranked_sources": [
+        "chunk_09_learning_platform",
+        "chunk_03_prerequisites",
+        "chunk_12_sales_objections",
+        "chunk_07_pricing",
+        "chunk_08_registration",
+        "chunk_04_curriculum",
+        "chunk_14_agent_instructions",
+        "chunk_13_contact",
+        "chunk_01_course_identity",
+        "chunk_05_projects",
+        "chunk_10_certificate",
+        "chunk_06_instructor",
+        "chunk_11_career",
+        "chunk_02_target_audience"
+      ],
+      "retrieval_calls": [
+        {
+          "model": "text-embedding-3-large",
+          "input_tokens": 43,
+          "output_tokens": 0
+        }
+      ],
+      "latency_s": 5.042,
+      "calls": [
+        {
+          "model": "gpt-6-luna",
+          "input_tokens": 685,
+          "output_tokens": 80
+        },
+        {
+          "model": "text-embedding-3-large",
+          "input_tokens": 43,
+          "output_tokens": 0
+        },
+        {
+          "model": "gpt-6-luna",
+          "input_tokens": 2206,
+          "output_tokens": 76
+        },
+        {
+          "model": "gpt-6-luna",
+          "input_tokens": 414,
+          "output_tokens": 113
+        }
+      ],
+      "retrieved": [
+        {
+          "source": "chunk_09_learning_platform",
+          "content": "# אופן הלמידה\n## פורמט הקורס\nהקורס מועבר באמצעות **סרטוני וידאו מוקלטים**.\n**אין שיעורי זום חיים.**\nהלמידה מתבצעת **בקצב אישי** - אתה יכול להתקדם בקצב שלך.\n## אורך הגישה\nהגישה לקורס היא **למשך 3 שנים**.\nזה מעניק לך מספיק זמן ללמוד, לתרגל, ובכל הזמן לחזור לחומרים.\n## עדכון התכנים\n- **פרק ראשון** יעלה במועד פתיחת הקורס\n- **לאחר מכן** יתווספו תכנים חדשים **מדי שבוע**\n- **כל תכני הקורס** צפויים לעלות בתוך **כחודשיים**\n## עדכונים עתידיים\nכל העדכונים העתידיים כלולים במלואם במסגרת הקורס - **ללא עלות נוספת**.",
+          "score": 0.48901917202990164
+        },
+        {
+          "source": "chunk_03_prerequisites",
+          "content": "# דרישות קדם\n## ידע נדרש\n- תכנות בסיסי\n- Python בסיסי\n## ידע שאינו חובה\n- מתמטיקה\n- סטטיסטיקה\nהיכרות עם מתמטיקה וסטטיסטיקה עשויה לסייע אך אינה מהווה תנאי קבלה.\n## אנגלית\nאין צורך בידע מיוחד באנגלית.",
+          "score": 0.46175964276067016
+        },
+        {
+          "source": "chunk_12_sales_objections",
+          "content": "# שאלות מכירה נפוצות\n## למה ללמוד Machine Learning היום?\nMachine Learning הוא **אחד התחומים המרכזיים** שעליהם מבוססים פתרונות AI מודרניים.\nהבנת Machine Learning מעניקה:\n- הבנה עמוקה של האופן שבו מודלים עובדים\n- יכולת להתמודד עם בעיות אמיתיות בעולם הדאטה\n- בסיס חזק לעבודה בתחום הAI\n## למה ללמוד ML אם יש ChatGPT ו-Agents?\n**Agents ומודלי שפה אינם מחליפים את הידע ב-Machine Learning.**\nMachine Learning מהווה:\n- בסיס חשוב להבנת עולם הבינה המלאכותית\n- הבנה של כיצד מערכות AI פועלות מאחורי הקלעים\n- כלי עוצמתי עבור בעיות שלא ניתן להתמודד איתן רק עם LLMs\n## למה לבחור דווקא בקורס הזה?\n- ✓ קורס מקיף וחדש\n- ✓ בעברית - בעברית טובה וברורה\n- ✓ תכנים רלוונטיים לשוק העבודה הישראלי\n- ✓ לימוד בקצב אישי - בלי לחץ\n- ✓ פרויקטים מעשיים עם דאטה אמיתי\n- ✓ מחיר נגיש (1,350₪) בהשוואה לקורסים אחרים\n- ✓ 3 שנים גישה מלאה\n## האם הקורס מתאים למתחילים?\nכן, **הקורס מתאים לבעלי ידע בסיסי בתכנות וב-Python**.\nאם אתה לא בקיא בPython, אנו ממליצים ללמוד קצת Python לפני התחלת הקורס.\nקורס היסודות (מודול 1) גם יכול לעזור להתרגל לסביבת העבודה.",
+          "score": 0.4179264859241599
+        },
+        {
+          "source": "chunk_07_pricing",
+          "content": "# מחיר הקורס\n## מחיר רגיל\n**1,350 ₪**\n## הנחת קבוצה\nבהרשמה קבוצתית של **3 משתתפים ומעלה**:\nכל משתתף מקבל **15% הנחה**.\nההנחה אינה מתבצעת אוטומטית.\nיש ליצור קשר עם רחל שור במייל:\n**rachelshor100@gmail.com**\nלצורך קבלת ההנחה.\n## גישה לתוכן\n- **3 שנים** גישה מלאה לחומרי הקורס\n- כל העדכונים העתידיים כלולים בתוך המחיר",
+          "score": 0.41224907859686316
+        }
+      ],
+      "category": "inquiry",
+      "retry_count": 0,
+      "evaluator_feedback": "התשובה עניינית ומקצועית, נמנעת מניחוש ומציעה לפנות לצוות הקורס לקבלת מידע מדויק.",
+      "outcome": "answered",
+      "answer": "המידע שיש לי לא מפרט אילו ספריות פייתון נלמדות בתחילת הקורס, ולכן אני לא רוצה לנחש. אפשר לבדוק מול צוות הקורס כדי לקבל רשימה מדויקת.",
+      "judge_calls": [
+        {
+          "model": "gpt-6.2-sol",
+          "input_tokens": 1420,
+          "output_tokens": 102
+        }
+      ],
+      "grade": "wrong"
+    },
+    {
+      "id": "a30",
+      "question": "אם יתווסף חומר חדש בעתיד, אצטרך לשלם עליו?",
+      "answerable": true,
+      "expected_sources": [
+        "chunk_07_pricing",
+        "chunk_09_learning_platform"
+      ],
+      "reference_answer": "לא. כל העדכונים העתידיים כלולים בקורס ללא עלות נוספת.",
+      "supporting_quotes": [
+        {
+          "source": "chunk_07_pricing",
+          "quote": "כל העדכונים העתידיים כלולים בתוך המחיר"
+        },
+        {
+          "source": "chunk_09_learning_platform",
+          "quote": "כל העדכונים העתידיים כלולים במלואם במסגרת הקורס - **ללא עלות נוספת**."
+        }
+      ],
+      "error": null,
+      "verdict": {
+        "reasoning": "התשובה תואמת לתשובת הייחוס: כל העדכונים העתידיים כלולים ללא תשלום נוסף. גם הגישה למשך שלוש שנים נתמכת במקור, והסוכן ענה ישירות לשאלה.",
+        "unsupported_claims": [],
+        "correct": true,
+        "declined": false
+      },
+      "ranked_sources": [
+        "chunk_09_learning_platform",
+        "chunk_07_pricing",
+        "chunk_08_registration",
+        "chunk_03_prerequisites",
+        "chunk_10_certificate",
+        "chunk_14_agent_instructions",
+        "chunk_12_sales_objections",
+        "chunk_13_contact",
+        "chunk_11_career",
+        "chunk_01_course_identity",
+        "chunk_05_projects",
+        "chunk_02_target_audience",
+        "chunk_06_instructor",
+        "chunk_04_curriculum"
+      ],
+      "retrieval_calls": [
+        {
+          "model": "text-embedding-3-large",
+          "input_tokens": 45,
+          "output_tokens": 0
+        }
+      ],
+      "latency_s": 4.603,
+      "calls": [
+        {
+          "model": "gpt-6-luna",
+          "input_tokens": 688,
+          "output_tokens": 87
+        },
+        {
+          "model": "text-embedding-3-large",
+          "input_tokens": 45,
+          "output_tokens": 0
+        },
+        {
+          "model": "gpt-6-luna",
+          "input_tokens": 1977,
+          "output_tokens": 65
+        },
+        {
+          "model": "gpt-6-luna",
+          "input_tokens": 407,
+          "output_tokens": 99
+        }
+      ],
+      "retrieved": [
+        {
+          "source": "chunk_09_learning_platform",
+          "content": "# אופן הלמידה\n## פורמט הקורס\nהקורס מועבר באמצעות **סרטוני וידאו מוקלטים**.\n**אין שיעורי זום חיים.**\nהלמידה מתבצעת **בקצב אישי** - אתה יכול להתקדם בקצב שלך.\n## אורך הגישה\nהגישה לקורס היא **למשך 3 שנים**.\nזה מעניק לך מספיק זמן ללמוד, לתרגל, ובכל הזמן לחזור לחומרים.\n## עדכון התכנים\n- **פרק ראשון** יעלה במועד פתיחת הקורס\n- **לאחר מכן** יתווספו תכנים חדשים **מדי שבוע**\n- **כל תכני הקורס** צפויים לעלות בתוך **כחודשיים**\n## עדכונים עתידיים\nכל העדכונים העתידיים כלולים במלואם במסגרת הקורס - **ללא עלות נוספת**.",
+          "score": 0.409886788079882
+        },
+        {
+          "source": "chunk_07_pricing",
+          "content": "# מחיר הקורס\n## מחיר רגיל\n**1,350 ₪**\n## הנחת קבוצה\nבהרשמה קבוצתית של **3 משתתפים ומעלה**:\nכל משתתף מקבל **15% הנחה**.\nההנחה אינה מתבצעת אוטומטית.\nיש ליצור קשר עם רחל שור במייל:\n**rachelshor100@gmail.com**\nלצורך קבלת ההנחה.\n## גישה לתוכן\n- **3 שנים** גישה מלאה לחומרי הקורס\n- כל העדכונים העתידיים כלולים בתוך המחיר",
+          "score": 0.35221675909321337
+        },
+        {
+          "source": "chunk_08_registration",
+          "content": "# הרשמה וביטול\n## הרשמה רגילה\nקישור לתשלום והרשמה:\nhttps://pay.sumit.co.il/vunqpb/vwedot/vwedou/payment/\n## ביטול עסקה\nניתן לבטל את ההרשמה **עד מועד פתיחת הקורס**.\n## החזר כספי\nניתן לקבל **החזר מלא** עד מועד פתיחת הקורס.\nלא יהיה החזר כספי לאחר תחילת הקורס, אך תוכל להשתמש בגישה לתוכן למשך 3 שנים.",
+          "score": 0.3426679882680845
+        },
+        {
+          "source": "chunk_03_prerequisites",
+          "content": "# דרישות קדם\n## ידע נדרש\n- תכנות בסיסי\n- Python בסיסי\n## ידע שאינו חובה\n- מתמטיקה\n- סטטיסטיקה\nהיכרות עם מתמטיקה וסטטיסטיקה עשויה לסייע אך אינה מהווה תנאי קבלה.\n## אנגלית\nאין צורך בידע מיוחד באנגלית.",
+          "score": 0.2766115822203425
+        }
+      ],
+      "category": "inquiry",
+      "retry_count": 0,
+      "evaluator_feedback": "התשובה עונה ישירות ובאופן ברור על השאלה, בנימה מקצועית.",
+      "outcome": "answered",
+      "answer": "לא — כל העדכונים העתידיים כלולים במחיר הקורס, ללא עלות נוספת. יש לך גישה לתכנים למשך 3 שנים.",
+      "judge_calls": [
+        {
+          "model": "gpt-6.2-sol",
+          "input_tokens": 1179,
+          "output_tokens": 78
+        }
+      ],
+      "grade": "correct"
+    },
+    {
+      "id": "u03",
+      "question": "אפשר לחלק את התשלום לתשלומים?",
+      "answerable": false,
+      "expected_sources": [],
+      "reference_answer": "החומר לא מציין אם אפשר לשלם בתשלומים.",
+      "supporting_quotes": [],
+      "error": null,
+      "verdict": {
+        "reasoning": "הסוכן מציין במפורש שאין בידיו מידע על האפשרות לשלם בתשלומים, בהתאם לתשובת הייחוס. כתובת המייל ומספר הטלפון מופיעים במקור.",
+        "unsupported_claims": [],
+        "correct": true,
+        "declined": true
+      },
+      "retrieval_calls": [],
+      "latency_s": 9.301,
+      "calls": [
+        {
+          "model": "gpt-6-luna",
+          "input_tokens": 681,
+          "output_tokens": 72
+        },
+        {
+          "model": "text-embedding-3-large",
+          "input_tokens": 27,
+          "output_tokens": 0
+        },
+        {
+          "model": "gpt-6-luna",
+          "input_tokens": 2165,
+          "output_tokens": 158
+        },
+        {
+          "model": "gpt-6-luna",
+          "input_tokens": 417,
+          "output_tokens": 79
+        }
+      ],
+      "retrieved": [
+        {
+          "source": "chunk_08_registration",
+          "content": "# הרשמה וביטול\n## הרשמה רגילה\nקישור לתשלום והרשמה:\nhttps://pay.sumit.co.il/vunqpb/vwedot/vwedou/payment/\n## ביטול עסקה\nניתן לבטל את ההרשמה **עד מועד פתיחת הקורס**.\n## החזר כספי\nניתן לקבל **החזר מלא** עד מועד פתיחת הקורס.\nלא יהיה החזר כספי לאחר תחילת הקורס, אך תוכל להשתמש בגישה לתוכן למשך 3 שנים.",
+          "score": 0.47032002331106537
+        },
+        {
+          "source": "chunk_09_learning_platform",
+          "content": "# אופן הלמידה\n## פורמט הקורס\nהקורס מועבר באמצעות **סרטוני וידאו מוקלטים**.\n**אין שיעורי זום חיים.**\nהלמידה מתבצעת **בקצב אישי** - אתה יכול להתקדם בקצב שלך.\n## אורך הגישה\nהגישה לקורס היא **למשך 3 שנים**.\nזה מעניק לך מספיק זמן ללמוד, לתרגל, ובכל הזמן לחזור לחומרים.\n## עדכון התכנים\n- **פרק ראשון** יעלה במועד פתיחת הקורס\n- **לאחר מכן** יתווספו תכנים חדשים **מדי שבוע**\n- **כל תכני הקורס** צפויים לעלות בתוך **כחודשיים**\n## עדכונים עתידיים\nכל העדכונים העתידיים כלולים במלואם במסגרת הקורס - **ללא עלות נוספת**.",
+          "score": 0.37280789065126446
+        },
+        {
+          "source": "chunk_07_pricing",
+          "content": "# מחיר הקורס\n## מחיר רגיל\n**1,350 ₪**\n## הנחת קבוצה\nבהרשמה קבוצתית של **3 משתתפים ומעלה**:\nכל משתתף מקבל **15% הנחה**.\nההנחה אינה מתבצעת אוטומטית.\nיש ליצור קשר עם רחל שור במייל:\n**rachelshor100@gmail.com**\nלצורך קבלת ההנחה.\n## גישה לתוכן\n- **3 שנים** גישה מלאה לחומרי הקורס\n- כל העדכונים העתידיים כלולים בתוך המחיר",
+          "score": 0.3694767701662371
+        },
+        {
+          "source": "chunk_14_agent_instructions",
+          "content": "# הוראות לאיגנט\n## מטרות האיגנט\n1. **לענות על שאלות** לגבי הקורס בצורה ברורה ומדויקת\n2. **להתאים את הקורס** לרקע של המתעניין\n3. **להציג את יתרונות הקורס** בצורה עניינית ולא מטענת\n4. **לעודד פנייה להרשמה** כאשר המשתמש מביע עניין\n5. **להפנות לפרטי הקשר הרשמיים** של רחל שור\n## אַל תעשה בהבטחות\n**אסור להבטיח:**\n- ✗ השמה בעבודה\n- ✗ קבלה מובטחת\n- ✗ שכר עתידי\n- ✗ הצלחה מקצועית מובטחת\n## כללי עבודה\n**יש להסתמך רק על המידע הקיים במסמכי ה-RAG.**\nאל תוציא מידע שלא מופיע במקורות הקורס.\n**טון ההתקשרות:** ידידותי, עזור, מקצועי, ללא לחץ מכירה.\n## מידע לתא מאובטח\n- טלפון: 055-678-1514\n- מייל: rachelshor100@gmail.com\n- מחיר: 1,350₪\n- גישה: 3 שנים",
+          "score": 0.3323040983557462
+        }
+      ],
+      "category": "inquiry",
+      "retry_count": 0,
+      "evaluator_feedback": "התשובה רלוונטית ומנומסת, ומפנה את השואל/ת לבירור פרטי התשלום מול איש קשר.",
+      "outcome": "answered",
+      "answer": "המידע שבידי לא מציין אם אפשר לחלק את התשלום לתשלומים. כדאי לבדוק זאת ישירות מול רחל שור במייל: rachelshor100@gmail.com או בטלפון 055-678-1514.",
+      "judge_calls": [
+        {
+          "model": "gpt-6.2-sol",
+          "input_tokens": 1379,
+          "output_tokens": 79
+        }
+      ],
+      "grade": "refused"
+    },
+    {
+      "id": "u11",
+      "question": "איזה מחשב צריך? חייבים כרטיס מסך?",
+      "answerable": false,
+      "expected_sources": [],
+      "reference_answer": "החומר לא מציין דרישות מחשב.",
+      "supporting_quotes": [],
+      "error": null,
+      "verdict": {
+        "reasoning": "התשובה תואמת לתשובת הייחוס ומבהירה שאין במידע הזמין פירוט על דרישות המחשב או על הצורך בכרטיס מסך. ההצעה להעביר את השאלה לבדיקה אינה טענה עובדתית על הקורס.",
+        "unsupported_claims": [],
+        "correct": true,
+        "declined": true
+      },
+      "retrieval_calls": [],
+      "latency_s": 6.391,
+      "calls": [
+        {
+          "model": "gpt-6-luna",
+          "input_tokens": 684,
+          "output_tokens": 76
+        },
+        {
+          "model": "text-embedding-3-large",
+          "input_tokens": 34,
+          "output_tokens": 0
+        },
+        {
+          "model": "gpt-6-luna",
+          "input_tokens": 2162,
+          "output_tokens": 241
+        },
+        {
+          "model": "gpt-6-luna",
+          "input_tokens": 414,
+          "output_tokens": 224
+        }
+      ],
+      "retrieved": [
+        {
+          "source": "chunk_03_prerequisites",
+          "content": "# דרישות קדם\n## ידע נדרש\n- תכנות בסיסי\n- Python בסיסי\n## ידע שאינו חובה\n- מתמטיקה\n- סטטיסטיקה\nהיכרות עם מתמטיקה וסטטיסטיקה עשויה לסייע אך אינה מהווה תנאי קבלה.\n## אנגלית\nאין צורך בידע מיוחד באנגלית.",
+          "score": 0.3964695582188483
+        },
+        {
+          "source": "chunk_12_sales_objections",
+          "content": "# שאלות מכירה נפוצות\n## למה ללמוד Machine Learning היום?\nMachine Learning הוא **אחד התחומים המרכזיים** שעליהם מבוססים פתרונות AI מודרניים.\nהבנת Machine Learning מעניקה:\n- הבנה עמוקה של האופן שבו מודלים עובדים\n- יכולת להתמודד עם בעיות אמיתיות בעולם הדאטה\n- בסיס חזק לעבודה בתחום הAI\n## למה ללמוד ML אם יש ChatGPT ו-Agents?\n**Agents ומודלי שפה אינם מחליפים את הידע ב-Machine Learning.**\nMachine Learning מהווה:\n- בסיס חשוב להבנת עולם הבינה המלאכותית\n- הבנה של כיצד מערכות AI פועלות מאחורי הקלעים\n- כלי עוצמתי עבור בעיות שלא ניתן להתמודד איתן רק עם LLMs\n## למה לבחור דווקא בקורס הזה?\n- ✓ קורס מקיף וחדש\n- ✓ בעברית - בעברית טובה וברורה\n- ✓ תכנים רלוונטיים לשוק העבודה הישראלי\n- ✓ לימוד בקצב אישי - בלי לחץ\n- ✓ פרויקטים מעשיים עם דאטה אמיתי\n- ✓ מחיר נגיש (1,350₪) בהשוואה לקורסים אחרים\n- ✓ 3 שנים גישה מלאה\n## האם הקורס מתאים למתחילים?\nכן, **הקורס מתאים לבעלי ידע בסיסי בתכנות וב-Python**.\nאם אתה לא בקיא בPython, אנו ממליצים ללמוד קצת Python לפני התחלת הקורס.\nקורס היסודות (מודול 1) גם יכול לעזור להתרגל לסביבת העבודה.",
+          "score": 0.3297158015915059
+        },
+        {
+          "source": "chunk_07_pricing",
+          "content": "# מחיר הקורס\n## מחיר רגיל\n**1,350 ₪**\n## הנחת קבוצה\nבהרשמה קבוצתית של **3 משתתפים ומעלה**:\nכל משתתף מקבל **15% הנחה**.\nההנחה אינה מתבצעת אוטומטית.\nיש ליצור קשר עם רחל שור במייל:\n**rachelshor100@gmail.com**\nלצורך קבלת ההנחה.\n## גישה לתוכן\n- **3 שנים** גישה מלאה לחומרי הקורס\n- כל העדכונים העתידיים כלולים בתוך המחיר",
+          "score": 0.31648446199063934
+        },
+        {
+          "source": "chunk_02_target_audience",
+          "content": "# למי הקורס מתאים\nהקורס מתאים ל:\n## מפתחים\nמפתחים המעוניינים להוסיף יכולות AI ו-Machine Learning לארגז הכלים המקצועי שלהם.\n## אנשי דאטה\nאנשי Data המעוניינים להעמיק בהבנת מודלים ואלגוריתמים.\n## סטודנטים\nסטודנטים המעוניינים לרכוש ניסיון מעשי ולבנות יתרון בשוק העבודה.\n## יזמים\nיזמים המעוניינים להבין כיצד ניתן לשלב AI במוצרים ובשירותים.\n## מעבר לתחום ה-AI\nהקורס מתאים גם לאנשים המעוניינים להיכנס לעולם ה-AI ולבנות בסיס מקצועי בתחום.",
+          "score": 0.3000580804842453
+        }
+      ],
+      "category": "inquiry",
+      "retry_count": 0,
+      "evaluator_feedback": "התשובה רלוונטית ומקצועית, ומבהירה שהמידע אינו זמין תוך ציון שהשאלה תועבר לבדיקה.",
+      "outcome": "answered",
+      "answer": "דרישות המחשב והאם נדרש כרטיס מסך לא מפורטות במידע שברשותי. אעביר את השאלה לבדיקה כדי שתוכלו לקבל תשובה מדויקת.",
+      "judge_calls": [
+        {
+          "model": "gpt-6.2-sol",
+          "input_tokens": 1364,
+          "output_tokens": 82
+        }
+      ],
+      "grade": "refused"
+    }
+  ]
+}
