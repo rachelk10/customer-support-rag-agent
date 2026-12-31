@@ -30,11 +30,19 @@ Every LLM step returns a typed Pydantic object, so the code never parses free te
 
 ## Evaluation
 
-| Date | Agent model | Judge model | Retrieval | Correct answers | Faithful to sources | Unanswerable questions refused |
-| --- | --- | --- | --- | --- | --- | --- |
-| not measured yet | `gpt-6-luna` | `gpt-6.2-sol` | not measured yet | not measured yet | not measured yet | not measured yet |
+Only a small trial run has been done so far: 6 of the 50 questions. That is too few to draw conclusions about answer quality.
 
-The models are the runner's defaults. The table will be filled in from a full run once its results are committed.
+| Trial run, 2026-12-31 | Result |
+| --- | --- |
+| Agent model / judge model | `gpt-6-luna` / `gpt-6.2-sol` |
+| Right source in the top 4 results | 3 of 4 |
+| Answerable questions answered correctly | 2 of 4 |
+| Unanswerable questions where the agent said it does not know | 2 of 2 |
+| Answers with no unsupported claims | 6 of 6 |
+| Median response time | 5.92 s |
+| Full 50-question run | not measured yet |
+
+The [trial report](evals/results/20261231-101907_gpt-6-luna/report.md) shows both wrong answers. The judge's grades have not been checked by hand yet.
 
 **How it is measured:** [50 Hebrew questions](evals/dataset.jsonl), 35 that the course material answers and 15 that it does not. [The runner](evals/run_evals.py) sends each one through the same Router, Worker and Evaluator code as the API. Retrieval is scored by hit rate and MRR against the expected sources. A separate LLM judge grades correctness and faithfulness using [a written rubric](evals/judge_rubric.md), and a random sample can be graded by hand to check the judge.
 
@@ -59,7 +67,7 @@ Leave out `--limit 6` to run all 50 questions.
 ## Current limitations
 
 - **An approved staff reply is not sent to the customer.** It is not stored either: approving or rejecting only removes the request from the queue.
-- Answer quality has not been measured yet.
+- Answer quality has been measured only in a 6-question trial, where 2 of 4 answerable questions were answered correctly.
 - The Evaluator does not see the retrieved course material, so it checks relevance and tone, not facts. A retry does not receive its feedback.
 - The Router's confidence score and `requires_human` flag do not trigger a handoff. An inquiry reaches a human only through the Evaluator.
 - Bug reports are drafts only. No GitHub issue is opened, and the draft is saved only if the request goes to a human.
